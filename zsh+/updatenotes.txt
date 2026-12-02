@@ -1,0 +1,4 @@
+Thank you for using my zsh+ terminal settings!
+
+New features:
+ - cl function that runs cd to move into into the specified file and then ls to see what's in it.
