@@ -18,7 +18,7 @@ def update():
 
 def updateCheck():
     with open("version.txt",'r') as version:
-        if version != readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/version.txt"):
+        if version.read().strip() != readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/version.txt").strip():
             return True
         else:
             return False
