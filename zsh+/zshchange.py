@@ -1,4 +1,6 @@
 from urllib.request import urlopen
+from urllib.error import URLError
+from sys import exit
 
 def readurl(link):
     return bytes.decode(urlopen(link).read())
@@ -17,8 +19,12 @@ def update():
     print(readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/updatenotes.txt"))
 
 def updateCheck():
-    with open("version.txt",'r') as version:
-        if version.read().strip() != readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/version.txt").strip():
-            return True
-        else:
-            return False
+    try:
+        with open("version.txt",'r') as version:
+            if version.read().strip() != readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/version.txt").strip():
+                return True
+            else:
+                return False
+    except URLError:
+        exit("No internet connected.\n")
+        
