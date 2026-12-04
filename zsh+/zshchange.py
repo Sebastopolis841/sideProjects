@@ -12,3 +12,6 @@ def update():
     print(f"{readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/version.txt")}\n")
 
     print(readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/updatenotes.txt"))
+
+    with open("zshchange.py", 'w') as this:
+        this.write(readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/zshchange.py"))
