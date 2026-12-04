@@ -9,9 +9,16 @@ def update():
     with open("zsh",'w') as zsh:
         zsh.write(readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/newzsh"))
 
+    with open("zshchange.py", 'w') as this:
+        this.write(readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/zshchange.py"))
+
     print(f"{readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/version.txt")}\n")
 
     print(readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/updatenotes.txt"))
 
-    with open("zshchange.py", 'w') as this:
-        this.write(readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/zshchange.py"))
+def updateCheck():
+    with open("version.txt",'r') as version:
+        if version != readurl("https://raw.githubusercontent.com/Sebastopolis841/sideProjects/refs/heads/main/zsh%2B/version.txt"):
+            return True
+        else:
+            return False
